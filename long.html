@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>long form | Digital Editor Portfolio</title>
+<meta name="theme-color" content="#F2F2F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="주 메뉴">
+  <div class="nav-inner">
+    <a class="home" href="./">Portfolio</a>
+    <ul class="menu">
+      <li><a href="short.html">short form</a></li>
+      <li><a href="long.html" aria-current="page">long form</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <p class="label">Works</p>
+  <h1>long form</h1>
+  <p class="intro">가로형 롱폼 영상 작업입니다. 썸네일을 누르면 바로 재생됩니다.</p>
+</header>
+
+<main>
+  <div class="grid long" id="grid"></div>
+</main>
+
+<footer>© 2026 홍길동</footer>
+
+<script>
+/* ============================================================
+   여기만 수정하세요.
+   id: 유튜브 주소 뒤쪽 영상 ID
+       youtube.com/watch?v=여기 · youtu.be/여기 · youtube.com/shorts/여기
+   일부 공개(Unlisted) 영상도 그대로 사용할 수 있어요.
+   PDF에 넣을 링크: https://shinyoojins23.github.io/long.html#v1, #v2 ...
+   ============================================================ */
+const PREFIX = "v";
+const VIDEOS = [
+  { id: "YOUTUBE_VIDEO_ID_1", title: "브랜드 필름 〈프로젝트명〉", year: "2026", role: "촬영 · 편집", desc: "프로젝트 한 줄 설명을 적어주세요." },
+  { id: "YOUTUBE_VIDEO_ID_2", title: "뮤직비디오 〈곡 제목〉",   year: "2025", role: "연출 · 편집", desc: "프로젝트 한 줄 설명을 적어주세요." },
+  { id: "YOUTUBE_VIDEO_ID_3", title: "모션그래픽 〈작품명〉",     year: "2025", role: "모션 디자인", desc: "프로젝트 한 줄 설명을 적어주세요." },
+  { id: "YOUTUBE_VIDEO_ID_4", title: "다큐멘터리 〈작품명〉",     year: "2024", role: "촬영 · 색보정", desc: "프로젝트 한 줄 설명을 적어주세요." }
+];
+</script>
+<script src="site.js"></script>
+</body>
+</html>

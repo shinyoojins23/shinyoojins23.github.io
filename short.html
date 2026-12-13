@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>short form | Digital Editor Portfolio</title>
+<meta name="theme-color" content="#F2F2F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="주 메뉴">
+  <div class="nav-inner">
+    <a class="home" href="./">Portfolio</a>
+    <ul class="menu">
+      <li><a href="short.html" aria-current="page">short form</a></li>
+      <li><a href="long.html">long form</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <p class="label">Works</p>
+  <h1>short form</h1>
+  <p class="intro">세로형 숏폼 영상 작업입니다. 썸네일을 누르면 바로 재생됩니다.</p>
+</header>
+
+<main>
+  <div class="grid short" id="grid"></div>
+</main>
+
+<footer>© 2026 홍길동</footer>
+
+<script>
+/* ============================================================
+   여기만 수정하세요.
+   id: 유튜브 주소 뒤쪽 영상 ID
+       youtube.com/watch?v=여기 · youtu.be/여기 · youtube.com/shorts/여기
+   일부 공개(Unlisted) 영상도 그대로 사용할 수 있어요.
+   PDF에 넣을 링크: https://shinyoojins23.github.io/short.html#s1, #s2 ...
+   ============================================================ */
+const PREFIX = "s";
+const VIDEOS = [
+  { id: "SHORTS_VIDEO_ID_1", title: "숏폼 〈작품명 1〉", year: "2026", role: "편집", desc: "" },
+  { id: "SHORTS_VIDEO_ID_2", title: "숏폼 〈작품명 2〉", year: "2026", role: "편집", desc: "" },
+  { id: "SHORTS_VIDEO_ID_3", title: "숏폼 〈작품명 3〉", year: "2026", role: "편집", desc: "" },
+  { id: "SHORTS_VIDEO_ID_4", title: "숏폼 〈작품명 4〉", year: "2026", role: "편집", desc: "" }
+];
+</script>
+<script src="site.js"></script>
+</body>
+</html>

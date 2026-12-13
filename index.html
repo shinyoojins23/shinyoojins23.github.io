@@ -9,104 +9,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #F2F2F0;       /* 표지 원단 색 */
-    --ink: #2A1414;      /* 'Digital Editor' 선 색 */
-    --muted: #6E5E5C;
-    --line: #DCD8D4;
-    --accent: #D01818;   /* 자수 빨강 */
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg); color: var(--ink);
-    font: 400 16px/1.7 "Noto Sans KR", system-ui, sans-serif;
-    word-break: keep-all;
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* ---------- 표지 ---------- */
-  .cover {
-    position: relative; height: 100vh; height: 100svh; min-height: 420px;
-    overflow: hidden; background: var(--bg);
-  }
-  .cover img {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: center;
-  }
-  /* 세로 화면: 'Portfolio' 글자가 화면 폭에 꽉 차도록 확대하고 위아래는 배경과 자연스럽게 섞기 */
-  @media (orientation: portrait) {
-    .cover img {
-      inset: auto; left: 50%; top: 50%; width: 150vw; height: auto;
-      transform: translate(-50%, -50%);
-      -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-              mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-    }
-  }
-  .scroll {
-    position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--muted); text-decoration: none;
-  }
-  .scroll::after {
-    content: ""; width: 1px; height: 40px; background: var(--accent);
-    transform-origin: top; animation: drop 1.8s ease-in-out infinite;
-  }
-  @keyframes drop { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
-
-  /* ---------- 소개 ---------- */
-  .about, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  .about { padding-top: 96px; padding-bottom: 72px; scroll-margin-top: 0; }
-  .label {
-    font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
-  }
-  .about h2 { margin-top: 12px; font: 900 clamp(32px, 5vw, 52px)/1.15 "Noto Sans KR", sans-serif; letter-spacing: -0.02em; }
-  .intro { margin-top: 20px; max-width: 34em; color: var(--muted); font-size: 18px; }
-  .contact { margin-top: 20px; font-weight: 500; }
-  .contact a { margin-right: 20px; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-
-  /* ---------- 작품 ---------- */
-  .works-head { border-top: 1px solid var(--line); padding-top: 28px; margin-bottom: 32px; }
-  .grid { display: grid; gap: 48px 28px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); padding-bottom: 96px; }
-  .item { scroll-margin-top: 24px; }
-  .item:target .info h3 { color: var(--accent); }
-
-  .player {
-    position: relative; aspect-ratio: 16 / 9; width: 100%;
-    background: #E2DFDB center / cover no-repeat; border-radius: 4px; overflow: hidden;
-    border: 0; padding: 0; cursor: pointer; display: block;
-  }
-  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .player .play {
-    position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px;
-    border-radius: 50%; background: var(--accent);
-    display: grid; place-items: center; transition: transform .15s;
-  }
-  .player:hover .play { transform: scale(1.08); }
-  .play::after {
-    content: ""; margin-left: 5px;
-    border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
-  }
-
-  .info { padding-top: 14px; }
-  .info h3 { font: 700 20px/1.4 "Noto Sans KR", sans-serif; }
-  .meta { color: var(--muted); font-size: 14px; }
-  .info p { margin-top: 6px; font-size: 15px; max-width: 36em; }
-
-  footer { padding-bottom: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 24px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .play { transition: none; }
-    .scroll::after { animation: none; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<nav class="nav" aria-label="주 메뉴">
+  <div class="nav-inner">
+    <a class="home" href="./">Portfolio</a>
+    <ul class="menu">
+      <li><a href="short.html">short form</a></li>
+      <li><a href="long.html">long form</a></li>
+    </ul>
+  </div>
+</nav>
 
 <header class="cover">
   <h1 class="sr-only">Digital Editor Portfolio</h1>
@@ -120,60 +35,15 @@
 <section class="about" id="about">
   <p class="label">About</p>
   <h2>홍길동</h2>
-  <p class="intro">촬영과 편집, 모션그래픽을 다루는 영상 제작자입니다. 아래 썸네일을 누르면 영상이 재생됩니다.</p>
+  <p class="intro">촬영과 편집, 모션그래픽을 다루는 영상 제작자입니다.</p>
   <p class="contact">
     <a href="mailto:hello@example.com">hello@example.com</a>
     <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
   </p>
 </section>
 
-<main>
-  <div class="works-head"><p class="label">Works</p></div>
-  <div class="grid" id="grid"></div>
-</main>
-
 <footer>© 2026 홍길동</footer>
 
-<script>
-/* ============================================================
-   여기만 수정하세요.
-   id: 유튜브 주소 뒤쪽 영상 ID (youtube.com/watch?v=여기 / youtu.be/여기)
-   일부 공개(Unlisted) 영상도 그대로 사용할 수 있어요.
-   ============================================================ */
-const VIDEOS = [
-  { id: "YOUTUBE_VIDEO_ID_1", title: "브랜드 필름 〈프로젝트명〉", year: "2026", role: "촬영 · 편집", desc: "프로젝트 한 줄 설명을 적어주세요." },
-  { id: "YOUTUBE_VIDEO_ID_2", title: "뮤직비디오 〈곡 제목〉",   year: "2025", role: "연출 · 편집", desc: "프로젝트 한 줄 설명을 적어주세요." },
-  { id: "YOUTUBE_VIDEO_ID_3", title: "모션그래픽 〈작품명〉",     year: "2025", role: "모션 디자인", desc: "프로젝트 한 줄 설명을 적어주세요." },
-  { id: "YOUTUBE_VIDEO_ID_4", title: "다큐멘터리 〈작품명〉",     year: "2024", role: "촬영 · 색보정", desc: "프로젝트 한 줄 설명을 적어주세요." }
-];
-
-const grid = document.getElementById("grid");
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-VIDEOS.forEach((v, i) => {
-  const item = document.createElement("article");
-  item.className = "item";
-  item.id = "v" + (i + 1);          // PDF 링크용: 사이트주소/#v1, #v2 ...
-  item.innerHTML = `
-    <button class="player" type="button" aria-label="${esc(v.title)} 재생"
-      style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg')">
-      <span class="play"></span>
-    </button>
-    <div class="info">
-      <h3>${esc(v.title)}</h3>
-      <div class="meta">${esc(v.year)} · ${esc(v.role)}</div>
-      <p>${esc(v.desc)}</p>
-    </div>`;
-  const btn = item.querySelector(".player");
-  btn.addEventListener("click", () => {
-    btn.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0"
-      title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    btn.style.cursor = "default";
-  }, { once: true });
-  grid.appendChild(item);
-});
-// #v1 같은 링크로 들어왔을 때, 영상 목록이 그려진 뒤 해당 작품으로 이동
-if (/^#v\d+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
-</script>
+<script src="site.js"></script>
 </body>
 </html>

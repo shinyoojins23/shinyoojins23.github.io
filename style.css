@@ -1,0 +1,135 @@
+:root {
+  --bg: #F2F2F0;       /* 표지 원단 색 */
+  --ink: #2A1414;      /* 'Digital Editor' 선 색 */
+  --muted: #6E5E5C;
+  --line: #DCD8D4;
+  --accent: #D01818;   /* 자수 빨강 */
+  --nav-h: 60px;
+}
+* { box-sizing: border-box; margin: 0; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  scrollbar-color: var(--accent) var(--bg);   /* Chrome · Edge · Firefox */
+}
+/* Safari */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; border: 2px solid var(--bg); }
+
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 16px/1.7 "Noto Sans KR", system-ui, sans-serif;
+  word-break: keep-all;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 네비게이션 바 (스크롤해도 상단에 고정) ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10; height: var(--nav-h);
+  background: rgba(242, 242, 240, .88);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav-inner {
+  max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.home { font-weight: 900; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; color: var(--accent); }
+.menu { display: flex; align-items: center; list-style: none; padding: 0; font-size: 15px; font-weight: 500; }
+.menu li + li::before { content: "|"; color: var(--accent); opacity: .45; margin: 0 14px; }
+.menu a {
+  color: var(--accent); text-decoration: none; letter-spacing: .02em;
+  padding: 4px 0; border-bottom: 2px solid transparent; transition: border-color .15s;
+}
+.menu a:hover { border-bottom-color: rgba(208, 24, 24, .35); }
+.menu a[aria-current="page"] { font-weight: 700; border-bottom-color: var(--accent); }
+
+/* ---------- 표지 ---------- */
+.cover {
+  position: relative; height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); min-height: 380px;
+  overflow: hidden; background: var(--bg);
+}
+.cover img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+/* 세로 화면: 'Portfolio' 글자가 화면 폭에 꽉 차도록 확대하고 위아래는 배경과 자연스럽게 섞기 */
+@media (orientation: portrait) {
+  .cover img {
+    inset: auto; left: 50%; top: 50%; width: 150vw; height: auto;
+    transform: translate(-50%, -50%);
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+            mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  }
+}
+.scroll {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+}
+.scroll::after {
+  content: ""; width: 1px; height: 40px; background: var(--accent);
+  transform-origin: top; animation: drop 1.8s ease-in-out infinite;
+}
+@keyframes drop { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- 공통 본문 ---------- */
+.about, .page-head, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.about { padding-top: 96px; padding-bottom: 96px; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.about h2, .page-head h1 {
+  margin-top: 12px; font: 900 clamp(32px, 5vw, 52px)/1.15 "Noto Sans KR", sans-serif; letter-spacing: -0.02em;
+}
+.intro { margin-top: 20px; max-width: 34em; color: var(--muted); font-size: 18px; }
+.contact { margin-top: 20px; font-weight: 500; }
+.contact a { margin-right: 20px; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+/* ---------- 작품 페이지 ---------- */
+.page-head { padding-top: 72px; padding-bottom: 40px; }
+.page-head h1 { text-transform: lowercase; }
+.grid { display: grid; gap: 48px 28px; padding-bottom: 96px; }
+.grid.long  { grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
+.grid.short { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 40px 20px; }
+
+.item:target .info h3 { color: var(--accent); }
+.player {
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  background: #E2DFDB center / cover no-repeat; border-radius: 4px; overflow: hidden;
+  border: 0; padding: 0; cursor: pointer; display: block;
+}
+.short .player { aspect-ratio: 9 / 16; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player .play {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  border-radius: 50%; background: var(--accent);
+  display: grid; place-items: center; transition: transform .15s;
+}
+.player:hover .play { transform: scale(1.08); }
+.play::after {
+  content: ""; margin-left: 5px;
+  border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+}
+.info { padding-top: 14px; }
+.info h3 { font: 700 19px/1.4 "Noto Sans KR", sans-serif; }
+.short .info h3 { font-size: 17px; }
+.meta { color: var(--muted); font-size: 14px; }
+.info p { margin-top: 6px; font-size: 15px; max-width: 36em; }
+
+footer { padding-bottom: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 24px; }
+
+@media (max-width: 420px) {
+  .nav-inner { padding: 0 18px; }
+  .home { font-size: 15px; }
+  .menu { font-size: 14px; }
+  .menu li + li::before { margin: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .play, .nav { transition: none; }
+  .scroll::after { animation: none; }
+}
