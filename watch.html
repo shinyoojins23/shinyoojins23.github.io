@@ -31,9 +31,16 @@
 
       document.title = item.title;
       app.innerHTML =
-        '<div class="player"><video controls playsinline preload="metadata" controlslist="nodownload">' +
+        '<div class="player"><video controls playsinline preload="metadata" controlslist="nodownload"' +
+        (item.poster ? ' poster="videos/' + esc(item.poster) + '"' : '') + '>' +
         '<source src="videos/' + esc(item.file) + '" type="video/mp4"></video></div>' +
         '<div class="meta"><h1>' + esc(item.title) + '</h1></div>';
+
+      // 세로 영상이면 세로 화면으로
+      if (item.vertical) app.classList.add("vertical");
+      app.querySelector("video").addEventListener("loadedmetadata", function () {
+        app.classList.toggle("vertical", this.videoHeight > this.videoWidth);
+      });
     })();
   </script>
 </body>
